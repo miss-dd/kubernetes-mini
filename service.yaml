@@ -1,0 +1,14 @@
+# service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-service
+spec:
+  type: NodePort             # Exposes on a port of the Node's IP (good for local dev)
+  selector:
+    app: myapp               # Routes traffic to Pods with label app=myapp
+  ports:
+  - protocol: TCP
+    port: 80                 # The Service's own port
+    targetPort: 80           # The port on the Pod to forward to
+    nodePort: 30081          # External port on the Node (30000–32767 range)

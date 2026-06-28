@@ -1,0 +1,30 @@
+# deployment.yaml
+apiVersion: apps/v1          # API group for Deployments
+kind: Deployment             # The object type
+metadata:
+  name: myapp-deployment     # Name of this Deployment
+  labels:
+    app: myapp               # Label on the Deployment itself
+spec:
+  replicas: 2                # Run 2 Pods at all times
+  selector:
+    matchLabels:
+      app: myapp             # This Deployment manages Pods with label app=myapp
+  template:                  # Pod template — every Pod created looks like this
+    metadata:
+      labels:
+        app: myapp           # MUST match selector.matchLabels above
+    spec:
+      containers:
+      - name: myapp-container
+        image: myapp:v2      # The image we built with Docker
+        imagePullPolicy: Never   # Use local image, don't try to pull from registry
+        ports:
+        - containerPort: 80  # The port our container listens on
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"       # 50 millicores = 0.05 of a CPU
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
